@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+
+  body {
+    @apply bg-beige text-charcoal font-sans antialiased;
+  }
+
+  @media (pointer: fine) {
+    body, a, button, input, select, textarea {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    @apply bg-sage text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Optional smooth scaling for large typography */
+  .text-fluid-hero {
+    font-size: clamp(4rem, 10vw, 12rem);
+    line-height: 0.9;
+  }
+  
+  .text-fluid-title {
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1;
+  }
+}
+
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
